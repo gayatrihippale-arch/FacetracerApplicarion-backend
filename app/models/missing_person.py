@@ -15,3 +15,9 @@ class MissingPerson(Base):
     face_encoding = Column(Text, nullable=True)  # Comma-separated or JSON string of vector values
     image_url = Column(String, nullable=True)
     registered_at = Column(DateTime, default=datetime.utcnow)
+    priority = Column(String, default="Medium")  # High, Medium, Low
+    risk_score = Column(Integer, default=50)  # 0 to 100
+    status = Column(String, default="Active")  # Active, Under Investigation, Verified, Closed
+    city = Column(String, default="Pune")
+    face_count = Column(Integer, default=1)
+    qr_code = Column(String, nullable=True)
